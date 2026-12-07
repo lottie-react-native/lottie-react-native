@@ -62,6 +62,7 @@ class LottieAnimationViewPropertyManager(view: LottieAnimationView) {
     var renderMode: RenderMode? = null
     var layerType: Int? = null
     var animationJson: String? = null
+    var cacheComposition = true
     var animationURL: String? = null
     var sourceDotLottie: String? = null
     var progress: Float? = null
@@ -119,7 +120,8 @@ class LottieAnimationViewPropertyManager(view: LottieAnimationView) {
         }
 
         animationJson?.let {
-            view.setAnimationFromJson(it, it.hashCode().toString())
+            // A non-null cache key keeps the composition and its decoded bitmaps in LottieCompositionCache until the process dies.
+            view.setAnimationFromJson(it, if (cacheComposition) it.hashCode().toString() else null)
             animationJson = null
         }
 
