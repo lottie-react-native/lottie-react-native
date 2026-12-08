@@ -206,8 +206,13 @@ internal object LottieAnimationViewManagerImpl {
     }
 
     @JvmStatic
-    fun setCacheComposition(view: LottieAnimationView, cacheComposition: Boolean) {
+    fun setCacheComposition(
+        view: LottieAnimationView,
+        cacheComposition: Boolean,
+        viewManager: LottieAnimationViewPropertyManager
+    ) {
         view.setCacheComposition(cacheComposition)
+        viewManager.cacheComposition = cacheComposition
     }
 
     @JvmStatic

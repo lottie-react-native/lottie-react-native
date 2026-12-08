@@ -146,7 +146,11 @@ class LottieAnimationViewManager :
 
     @ReactProp(name = "cacheComposition")
     override fun setCacheComposition(view: LottieAnimationView, cacheComposition: Boolean) {
-        LottieAnimationViewManagerImpl.setCacheComposition(view, cacheComposition)
+        LottieAnimationViewManagerImpl.setCacheComposition(
+            view,
+            cacheComposition,
+            getOrCreatePropertyManager(view)
+        )
     }
 
     @ReactProp(name = "resizeMode")
