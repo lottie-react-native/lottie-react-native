@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.5.2](https://github.com/lottie-react-native/lottie-react-native/compare/v7.5.1...v7.5.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **ios:** use lottie-spm package identity in SwiftPM manifest ([#1495](https://github.com/lottie-react-native/lottie-react-native/issues/1495)) ([3e2351c](https://github.com/lottie-react-native/lottie-react-native/commit/3e2351cc62727c2637682c79a46f402c4bde4dab))
+
 ## [7.5.1](https://github.com/lottie-react-native/lottie-react-native/compare/v7.5.0...v7.5.1) (2026-11-13)
 
 
