@@ -12,6 +12,9 @@ import React
  1- The RCTView for React Native that has all of the normal props, and
  2- a LottieAnimationView that is a child of the RCTView and is bound to the same coordinates, just on top of it
  */
+#if SWIFT_PACKAGE
+@usableFromInline
+#endif
 @objc(LottieContainerView)
 class ContainerView: RCTView {
     private var speed: CGFloat = 0.0
