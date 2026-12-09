@@ -49,6 +49,11 @@ using namespace facebook::react;
     const auto &oldLottieProps = *std::static_pointer_cast<const LottieAnimationViewProps>(_props);
     const auto &newLottieProps = *std::static_pointer_cast<const LottieAnimationViewProps>(props);
 
+    // Before the source: replacing the source plays it when autoPlay is on.
+    if(oldLottieProps.autoPlay != newLottieProps.autoPlay) {
+        [_view setAutoPlay:newLottieProps.autoPlay];
+    }
+
     if(oldLottieProps.resizeMode != newLottieProps.resizeMode) {
         [_view setResizeMode:RCTNSStringFromString(newLottieProps.resizeMode)];
     }
@@ -91,10 +96,6 @@ using namespace facebook::react;
 
     if(oldLottieProps.renderMode != newLottieProps.renderMode) {
         [_view setRenderMode:RCTNSStringFromString(newLottieProps.renderMode)];
-    }
-
-    if(oldLottieProps.autoPlay != newLottieProps.autoPlay) {
-        [_view setAutoPlay:newLottieProps.autoPlay];
     }
 
     [super updateProps:props oldProps:oldProps];
