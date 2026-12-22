@@ -105,10 +105,14 @@ android {
 
     sourceSets {
         main {
+            // AGP's built-in Kotlin only compiles the kotlin source dirs, so the
+            // Kotlin sources in src/newarch and src/oldarch are registered there too.
             if (isNewArchitectureEnabled()) {
                 java.srcDirs += ['src/newarch', "${project.buildDir}/generated/source/codegen/java"]
+                kotlin.srcDirs += ['src/newarch']
             } else {
                 java.srcDirs += ['src/oldarch']
+                kotlin.srcDirs += ['src/oldarch']
             }
         }
     }
