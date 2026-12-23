@@ -135,51 +135,8 @@ class LottieAnimationViewPropertyManager(view: LottieAnimationView) {
             animationURL = null
         }
 
-        sourceDotLottie?.let { assetName ->
-            var file = File(assetName)
-            if (file.exists()) {
-                view.setAnimation(
-                    ZipInputStream(FileInputStream(file)),
-                    assetName.hashCode().toString()
-                )
-                sourceDotLottie = null
-                return
-            }
-
-            val scheme = runCatching { Uri.parse(assetName).scheme }.getOrNull()
-            if (scheme != null) {
-                // if the asset path has file:// prefix, which indicates locally stored file, parse the path to be able to load it properly
-                // This is useful for apps, which are using OTA (CodePush, Expo-Updates etc.)
-                if (scheme == "file") {
-                    val uri = Uri.parse(assetName)
-                    uri.path?.let { path ->
-                        val fileWithScheme = File(path)
-                        view.setAnimation(
-                            ZipInputStream(FileInputStream(fileWithScheme)),
-                            assetName.hashCode().toString()
-                        )
-                    } ?: Log.w(TAG, "URI path is null for asset: $assetName")
-                } else {
-                    view.setAnimationFromUrl(assetName)
-                }
-                sourceDotLottie = null
-                return
-            }
-
-            // resource needs to be loaded in release mode: https://github.com/facebook/react-native/issues/24963#issuecomment-532168307
-            val resourceId = view.resources.getIdentifier(
-                assetName,
-                "raw",
-                view.context.packageName
-            )
-
-            if (resourceId == 0) {
-                RNLog.e("Animation for $assetName was not found in raw resources")
-                return
-            }
-
-            view.setAnimation(resourceId)
-            animationNameDirty = false
+        sourceDotLottie?.let {
+            loadDotLottie(view, it)
             sourceDotLottie = null
         }
 
@@ -249,6 +206,51 @@ class LottieAnimationViewPropertyManager(view: LottieAnimationView) {
                 }
             }
         }
+    }
+
+    private fun loadDotLottie(view: LottieAnimationView, assetName: String) {
+        val file = File(assetName)
+        if (file.exists()) {
+            view.setAnimation(
+                ZipInputStream(FileInputStream(file)),
+                assetName.hashCode().toString()
+            )
+            return
+        }
+
+        val scheme = runCatching { Uri.parse(assetName).scheme }.getOrNull()
+        if (scheme != null) {
+            // if the asset path has file:// prefix, which indicates locally stored file, parse the path to be able to load it properly
+            // This is useful for apps, which are using OTA (CodePush, Expo-Updates etc.)
+            if (scheme == "file") {
+                val uri = Uri.parse(assetName)
+                uri.path?.let { path ->
+                    val fileWithScheme = File(path)
+                    view.setAnimation(
+                        ZipInputStream(FileInputStream(fileWithScheme)),
+                        assetName.hashCode().toString()
+                    )
+                } ?: Log.w(TAG, "URI path is null for asset: $assetName")
+            } else {
+                view.setAnimationFromUrl(assetName)
+            }
+            return
+        }
+
+        // resource needs to be loaded in release mode: https://github.com/facebook/react-native/issues/24963#issuecomment-532168307
+        val resourceId = view.resources.getIdentifier(
+            assetName,
+            "raw",
+            view.context.packageName
+        )
+
+        if (resourceId == 0) {
+            RNLog.e("Animation for $assetName was not found in raw resources")
+            return
+        }
+
+        view.setAnimation(resourceId)
+        animationNameDirty = false
     }
 
     private fun parseColorFilter(
