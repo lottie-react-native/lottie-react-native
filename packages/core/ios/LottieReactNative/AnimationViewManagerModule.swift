@@ -13,6 +13,9 @@ typealias View = UIView
 
 #endif
 
+#if SWIFT_PACKAGE
+@usableFromInline
+#endif
 @objc(LottieAnimationView)
 class AnimationViewManagerModule: RCTViewManager {
     override func view() -> View! {

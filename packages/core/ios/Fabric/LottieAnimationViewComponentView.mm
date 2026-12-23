@@ -65,6 +65,12 @@ using namespace facebook::react;
         [_view setSpeed:newLottieProps.speed];
     }
 
+    // Before the sources: a cached .lottie loads synchronously, and a later renderMode change
+    // rebuilds the view from its animation alone, dropping the .lottie images (blank view).
+    if(oldLottieProps.renderMode != newLottieProps.renderMode) {
+        [_view setRenderMode:RCTNSStringFromString(newLottieProps.renderMode)];
+    }
+
     if(oldLottieProps.sourceJson != newLottieProps.sourceJson) {
         [_view setSourceJson:RCTNSStringFromString(newLottieProps.sourceJson.c_str())];
     }
@@ -87,10 +93,6 @@ using namespace facebook::react;
 
     if(oldLottieProps.textFiltersIOS != newLottieProps.textFiltersIOS) {
         [_view setTextFiltersIOS:convertTextFilters(newLottieProps.textFiltersIOS)];
-    }
-
-    if(oldLottieProps.renderMode != newLottieProps.renderMode) {
-        [_view setRenderMode:RCTNSStringFromString(newLottieProps.renderMode)];
     }
 
     if(oldLottieProps.autoPlay != newLottieProps.autoPlay) {

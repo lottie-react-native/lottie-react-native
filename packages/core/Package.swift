@@ -53,7 +53,7 @@ let package = Package(
         .target(
             name: "LottieReactNative",
             dependencies: reactHeaders + [
-                .product(name: "Lottie", package: "lottie-ios"),
+                .product(name: "Lottie", package: "lottie-spm"),
             ],
             path: "ios",
             sources: [
