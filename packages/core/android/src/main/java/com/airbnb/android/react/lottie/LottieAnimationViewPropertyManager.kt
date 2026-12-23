@@ -119,8 +119,11 @@ class LottieAnimationViewPropertyManager(view: LottieAnimationView) {
             }
         }
 
+        // Must be set before any source is loaded, the loaders below read it.
+        view.setCacheComposition(cacheComposition)
+
         animationJson?.let {
-            // A non-null cache key keeps the composition and its decoded bitmaps in LottieCompositionCache until the process dies.
+            // A non-null cache key keeps the composition and its decoded bitmaps in LottieCompositionCache after unmount.
             view.setAnimationFromJson(it, if (cacheComposition) it.hashCode().toString() else null)
             animationJson = null
         }
@@ -141,7 +144,8 @@ class LottieAnimationViewPropertyManager(view: LottieAnimationView) {
         }
 
         if (animationNameDirty) {
-            view.setAnimation(animationName)
+            // The name is reset to null when switching to another source, which is already loading at this point.
+            animationName?.let { view.setAnimation(it) }
             animationNameDirty = false
         }
 
@@ -250,7 +254,6 @@ class LottieAnimationViewPropertyManager(view: LottieAnimationView) {
         }
 
         view.setAnimation(resourceId)
-        animationNameDirty = false
     }
 
     private fun parseColorFilter(

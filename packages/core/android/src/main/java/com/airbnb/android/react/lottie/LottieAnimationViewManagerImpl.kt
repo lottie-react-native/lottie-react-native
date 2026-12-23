@@ -175,7 +175,6 @@ internal object LottieAnimationViewManagerImpl {
             resultSourceName = "$resultSourceName.json"
         }
         viewManager.animationName = resultSourceName
-        viewManager.commitChanges()
     }
 
     @JvmStatic
@@ -184,7 +183,6 @@ internal object LottieAnimationViewManagerImpl {
         viewManager: LottieAnimationViewPropertyManager
     ) {
         viewManager.animationJson = json
-        viewManager.commitChanges()
     }
 
     @JvmStatic
@@ -193,7 +191,6 @@ internal object LottieAnimationViewManagerImpl {
         viewManager: LottieAnimationViewPropertyManager
     ) {
         viewManager.animationURL = urlString
-        viewManager.commitChanges()
     }
 
     @JvmStatic
@@ -202,16 +199,13 @@ internal object LottieAnimationViewManagerImpl {
         viewManager: LottieAnimationViewPropertyManager
     ) {
         viewManager.sourceDotLottie = uri
-        viewManager.commitChanges()
     }
 
     @JvmStatic
     fun setCacheComposition(
-        view: LottieAnimationView,
         cacheComposition: Boolean,
         viewManager: LottieAnimationViewPropertyManager
     ) {
-        view.setCacheComposition(cacheComposition)
         viewManager.cacheComposition = cacheComposition
     }
 

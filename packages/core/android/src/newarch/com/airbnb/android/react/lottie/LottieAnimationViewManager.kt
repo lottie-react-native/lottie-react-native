@@ -17,6 +17,7 @@ import com.airbnb.android.react.lottie.LottieAnimationViewManagerImpl.setSourceU
 import com.airbnb.android.react.lottie.LottieAnimationViewManagerImpl.setSpeed
 import com.airbnb.android.react.lottie.LottieAnimationViewManagerImpl.setTextFilters
 import com.airbnb.android.react.lottie.LottieAnimationViewManagerImpl.setAutoPlay
+import com.airbnb.android.react.lottie.LottieAnimationViewManagerImpl.setCacheComposition
 import com.airbnb.android.react.lottie.LottieAnimationViewManagerImpl.setSourceDotLottieURI
 import com.airbnb.lottie.LottieAnimationView
 import com.facebook.react.bridge.ReadableArray
@@ -146,11 +147,7 @@ class LottieAnimationViewManager :
 
     @ReactProp(name = "cacheComposition")
     override fun setCacheComposition(view: LottieAnimationView, cacheComposition: Boolean) {
-        LottieAnimationViewManagerImpl.setCacheComposition(
-            view,
-            cacheComposition,
-            getOrCreatePropertyManager(view)
-        )
+        setCacheComposition(cacheComposition, getOrCreatePropertyManager(view))
     }
 
     @ReactProp(name = "resizeMode")
