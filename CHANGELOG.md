@@ -1,5 +1,20 @@
 # Changelog
 
+## [7.5.3](https://github.com/lottie-react-native/lottie-react-native/compare/v7.5.2...v7.5.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* **android:** register newarch/oldarch sources as Kotlin source dirs for AGP built-in Kotlin ([#1502](https://github.com/lottie-react-native/lottie-react-native/issues/1502)) ([020d19d](https://github.com/lottie-react-native/lottie-react-native/commit/020d19df7d372b1361a0e741dea327a23e9cf81d))
+* **ios:** apply renderMode before the source so cached .lottie files keep their images ([#1507](https://github.com/lottie-react-native/lottie-react-native/issues/1507)) ([396d0e7](https://github.com/lottie-react-native/lottie-react-native/commit/396d0e7988cf7cf1d549314a52d4c6b6d208880d))
+
+## [7.5.2](https://github.com/lottie-react-native/lottie-react-native/compare/v7.5.1...v7.5.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **ios:** use lottie-spm package identity in SwiftPM manifest ([#1495](https://github.com/lottie-react-native/lottie-react-native/issues/1495)) ([3e2351c](https://github.com/lottie-react-native/lottie-react-native/commit/3e2351cc62727c2637682c79a46f402c4bde4dab))
+
 ## [7.5.1](https://github.com/lottie-react-native/lottie-react-native/compare/v7.5.0...v7.5.1) (2026-11-13)
 
 

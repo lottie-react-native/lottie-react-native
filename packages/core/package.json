@@ -1,7 +1,10 @@
 {
   "name": "lottie-react-native",
-  "version": "7.5.1",
+  "version": "7.5.3",
   "description": "React Native bindings for Lottie",
+  "swiftpmConfig": {
+    "name": "LottieReactNative"
+  },
   "main": "lib/commonjs/index.js",
   "module": "lib/module/index.js",
   "react-native": "src/index.tsx",
@@ -79,7 +82,7 @@
   "contributors": [
     {
       "name": "Matin Zadeh Dolatabad",
-      "email": "me@matinzd.dev"
+      "email": "hi@itsmatin.com"
     },
     {
       "name": "Parsa Nasirimehr",
