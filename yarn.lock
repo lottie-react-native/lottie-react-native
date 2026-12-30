@@ -15130,11 +15130,11 @@ __metadata:
   linkType: hard
 
 "ua-parser-js@npm:^1.0.35":
-  version: 1.0.41
-  resolution: "ua-parser-js@npm:1.0.41"
+  version: 1.0.42
+  resolution: "ua-parser-js@npm:1.0.42"
   bin:
     ua-parser-js: script/cli.js
-  checksum: 10/86f2b624ff13f5be86a7cc5172427960493c8c0f703fdc8de340d8701951a1478cdf7a76f1f510932bb25a2fce6a3e0ba750b631f026d85acdc6b2a6b0ba6138
+  checksum: 10/ee3976bbc413ccdf010b628847f715c9e1da3009ae8f9f7d72dfe5a9fa0fbe50062ef49324229aa3fff2784b48964c4fb5d980116a430788cf64ccfcd0b66ab1
   languageName: node
   linkType: hard
 
