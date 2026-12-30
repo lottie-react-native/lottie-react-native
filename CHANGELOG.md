@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.5.4](https://github.com/lottie-react-native/lottie-react-native/compare/v7.5.3...v7.5.4) (2026-12-30)
+
+
+### Performance Improvements
+
+* **android:** don't cache JSON animations when cacheComposition is false ([#1503](https://github.com/lottie-react-native/lottie-react-native/issues/1503)) ([20926d0](https://github.com/lottie-react-native/lottie-react-native/commit/20926d0789d92f8b791e0ef3d6e597101f476500))
+
 ## [7.5.3](https://github.com/lottie-react-native/lottie-react-native/compare/v7.5.2...v7.5.3) (2026-12-23)
 
 
